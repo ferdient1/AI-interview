@@ -68,7 +68,6 @@ def demo(request: Request):
     response.set_cookie(
         DEMO_COOKIE_NAME,
         create_demo_token(),
-        max_age=settings.auth_cookie_max_age,
         httponly=True,
         samesite="lax",
         secure=settings.auth_cookie_secure,
@@ -114,8 +113,21 @@ def login(request: LoginRequest, db: Session = Depends(get_db)):
 @router.get("/logout")
 def logout():
     response = RedirectResponse("/login", status_code=303)
-    response.delete_cookie(AUTH_COOKIE_NAME, path="/")
-    response.delete_cookie(DEMO_COOKIE_NAME, path="/")
+    response.delete_cookie(
+        AUTH_COOKIE_NAME,
+        path="/",
+        httponly=True,
+        samesite="lax",
+        secure=settings.auth_cookie_secure,
+    )
+    response.delete_cookie(
+        DEMO_COOKIE_NAME,
+        path="/",
+        httponly=True,
+        samesite="lax",
+        secure=settings.auth_cookie_secure,
+    )
+    response.delete_cookie("ai_demo", path="/")
     return response
 
 

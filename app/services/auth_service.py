@@ -8,7 +8,7 @@ from app.config import settings
 
 PBKDF2_ITERATIONS = 250_000
 AUTH_COOKIE_NAME = "ai_auth"
-DEMO_COOKIE_NAME = "ai_demo"
+DEMO_COOKIE_NAME = "ai_demo_v2"
 
 
 def hash_password(password: str) -> str:

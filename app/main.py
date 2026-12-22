@@ -46,7 +46,11 @@ def index_redirect():
 @app.get("/app")
 def interview_app(request: Request, db: Session = Depends(get_db)):
     if not request_has_access(request, db):
-        return RedirectResponse("/login", status_code=303)
+        return RedirectResponse(
+            "/login",
+            status_code=303,
+            headers={"Cache-Control": "no-cache, no-store, must-revalidate"},
+        )
     return FileResponse(
         FRONTEND_DIR / "index.html",
         headers={"Cache-Control": "no-cache, no-store, must-revalidate"},
