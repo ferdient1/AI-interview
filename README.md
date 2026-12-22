@@ -55,7 +55,17 @@ pytest
 
 ## Deploy
 
-GitHub Pages only hosts static files and cannot run this FastAPI + SQLite backend. Use a Python hosting provider such as Render, Railway, or any Docker host:
+GitHub Pages only hosts static files and cannot run this FastAPI + SQLite backend. Use a Python hosting provider such as Vercel, Render, Railway, or any Docker host:
+
+### Vercel
+
+1. Import this GitHub repository in Vercel (`vercel.json` and `api/index.py` are included).
+2. Add environment variables in **Project Settings → Environment Variables**:
+   - `GROQ_API_KEY` (required)
+   - `AUTH_SECRET_KEY` (a long random string)
+   - `BEYOND_PRESENCE_API_KEY` (optional)
+   - `DATABASE_URL` (optional; without it, Vercel uses `/tmp/interview_app.db`, which resets on cold starts)
+3. Deploy and open `/landing` on your `.vercel.app` URL.
 
 ### Render (Blueprint)
 

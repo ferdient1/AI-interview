@@ -2,6 +2,7 @@ from fastapi import Depends, FastAPI, Request
 from fastapi.responses import FileResponse
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
+from app.config import FRONTEND_DIR
 from app.database import get_db, init_db
 from app.models import InterviewSession, InterviewQuestion, InterviewAnswer, InterviewReport, User
 from app.routers.auth import request_has_access, router as auth_router
@@ -29,7 +30,7 @@ def health():
 
 @app.get("/landing")
 def landing():
-    return FileResponse("frontend/landing.html")
+    return FileResponse(FRONTEND_DIR / "landing.html")
 
 
 @app.get("/")
@@ -37,7 +38,7 @@ def interview_app(request: Request, db: Session = Depends(get_db)):
     if not request_has_access(request, db):
         return RedirectResponse("/login", status_code=303)
     return FileResponse(
-        "frontend/index.html",
+        FRONTEND_DIR / "index.html",
         headers={"Cache-Control": "no-cache, no-store, must-revalidate"},
     )
 
@@ -45,7 +46,7 @@ def interview_app(request: Request, db: Session = Depends(get_db)):
 @app.get("/style.css")
 def dashboard_style():
     return FileResponse(
-        "frontend/style.css",
+        FRONTEND_DIR / "style.css",
         media_type="text/css",
         headers={"Cache-Control": "no-cache, no-store, must-revalidate"},
     )
@@ -54,10 +55,10 @@ def dashboard_style():
 @app.get("/app.js")
 def dashboard_script():
     return FileResponse(
-        "frontend/app.js",
+        FRONTEND_DIR / "app.js",
         media_type="text/javascript",
         headers={"Cache-Control": "no-cache, no-store, must-revalidate"},
     )
 
 
-app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")
+app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")

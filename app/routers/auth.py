@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from sqlalchemy.orm import Session
 from uuid import uuid4
-from app.config import settings
+from app.config import FRONTEND_DIR, settings
 from app.database import get_db
 from app.models.user import User
 from app.schemas.auth import AuthResponse, LoginRequest, SignupRequest
@@ -44,14 +44,14 @@ def set_auth_cookie(response: JSONResponse, token: str) -> None:
 def login_page(request: Request, db: Session = Depends(get_db)):
     if request_has_access(request, db):
         return RedirectResponse("/", status_code=303)
-    return FileResponse("frontend/login.html")
+    return FileResponse(FRONTEND_DIR / "login.html")
 
 
 @router.get("/signup")
 def signup_page(request: Request, db: Session = Depends(get_db)):
     if request_has_access(request, db):
         return RedirectResponse("/", status_code=303)
-    return FileResponse("frontend/signup.html")
+    return FileResponse(FRONTEND_DIR / "signup.html")
 
 
 @router.get("/demo")
