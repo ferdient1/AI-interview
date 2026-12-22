@@ -42,6 +42,8 @@ class Settings:
     auth_secret_key: str = os.getenv("AUTH_SECRET_KEY", "")
     auth_cookie_secure: bool = _default_cookie_secure()
     auth_cookie_max_age: int = int(os.getenv("AUTH_COOKIE_MAX_AGE", "604800"))
+    google_client_id: str = os.getenv("GOOGLE_CLIENT_ID", "")
+    google_client_secret: str = os.getenv("GOOGLE_CLIENT_SECRET", "")
 
 
 settings = Settings()

@@ -1,5 +1,17 @@
 const $ = (id) => document.getElementById(id);
 
+const authErrorParam = new URLSearchParams(window.location.search).get("error");
+if (authErrorParam) {
+  const targetError = $("login-error") || $("signup-error");
+  if (targetError) {
+    if (authErrorParam === "google_not_configured") {
+      targetError.textContent = "Google Sign-In is not configured yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET.";
+    } else if (authErrorParam === "google_failed") {
+      targetError.textContent = "Google Sign-In failed or was cancelled. Please try again.";
+    }
+  }
+}
+
 document.querySelectorAll("[data-password-toggle]").forEach((button) => {
   button.addEventListener("click", () => {
     const input = $(button.dataset.passwordToggle);

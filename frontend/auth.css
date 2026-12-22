@@ -69,12 +69,14 @@ a { color: inherit; }
 .password-wrap input { padding-right: 70px; }
 .password-toggle { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: var(--primary); font-weight: 680; cursor: pointer; }
 .form-error { min-height: 22px; margin: 12px 0 6px; color: var(--danger); font-size: .92rem; }
-.primary-button, .demo-button { display: block; width: 100%; padding: 13px 18px; border-radius: 9px; text-align: center; font-weight: 730; text-decoration: none; cursor: pointer; }
+.primary-button, .demo-button, .google-button { display: block; width: 100%; padding: 13px 18px; border-radius: 9px; text-align: center; font-weight: 730; text-decoration: none; cursor: pointer; }
 .primary-button { border: 1px solid var(--primary); background: var(--primary); color: #fff; }
 .primary-button:hover { background: var(--primary-dark); }
 .primary-button:disabled { opacity: .65; cursor: not-allowed; }
 .divider { display: flex; align-items: center; gap: 12px; margin: 22px 0; color: var(--muted); font-size: .85rem; }
 .divider::before, .divider::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+.google-button { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; border: 1px solid var(--line); background: #fff; color: var(--navy); }
+.google-button:hover { background: #f7f9fc; }
 .demo-button { border: 1px solid #b7c8f5; background: #eef3ff; color: var(--primary-dark); }
 .demo-button:hover { background: #e1e9ff; }
 .auth-switch { margin: 24px 0 12px; text-align: center; color: var(--muted); }
