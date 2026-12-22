@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Interview Practice</title>
+  <link rel="stylesheet" href="/style.css?v=dashboard-20261222">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a href="/landing" class="brand" aria-label="AI Interview landing page">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24"><path d="M7 15.5 3.5 18v-4.2A7 7 0 0 1 2 10a8 8 0 0 1 16 0c0 4.4-3.6 8-8 8a8.7 8.7 0 0 1-3-.5Z"/><path d="m8.5 10.8 2 2 4.3-4.5"/></svg>
+        </span>
+        <span>AI Interview</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="account-chip">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          Account
+        </span>
+        <button id="clear-session" class="topbar-button" type="button" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 10v6m4-6v6"/></svg>
+          Clear session
+        </button>
+        <a class="topbar-button" href="/logout">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/></svg>
+          Log out
+        </a>
+      </div>
+    </header>
+
+    <section id="welcome" class="screen active" aria-labelledby="welcome-title">
+      <div class="hero">
+        <p class="eyebrow">Practice with purpose</p>
+        <h1 id="welcome-title">Prepare for your next interview</h1>
+        <p>Upload your resume and practise role-specific questions with an AI interviewer. Feedback is for learning, not hiring decisions.</p>
+        <button class="primary" data-next="details">
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          Start interview
+        </button>
+      </div>
+    </section>
+
+    <section id="details" class="screen" aria-labelledby="details-title">
+      <h1 id="details-title">Tell us about your interview</h1>
+      <form id="details-form" class="card">
+        <label for="candidate-name">Your name</label>
+        <input id="candidate-name" name="name" autocomplete="name" required>
+        <label for="target-role">Target job role</label>
+        <input id="target-role" name="role" placeholder="e.g. Python Developer" required>
+        <p id="details-error" class="error" role="alert"></p>
+        <button class="primary" type="submit">
+          Continue
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <section id="upload" class="screen" aria-labelledby="upload-title">
+      <h1 id="upload-title">Upload your resume</h1>
+      <div class="card">
+        <p>Use a text-based PDF up to 5 MB. Your resume is processed only for this interview session.</p>
+        <label for="resume-file">Resume PDF</label>
+        <input id="resume-file" type="file" accept=".pdf,application/pdf">
+        <button id="upload-button" class="primary" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          Process resume
+        </button>
+        <p id="upload-status" class="status" role="status"></p>
+        <div id="resume-summary" class="summary" hidden></div>
+        <div id="role-review" hidden>
+          <label for="review-role">Confirm target role</label>
+          <input id="review-role" name="review-role" required>
+        </div>
+        <button id="resume-continue" class="primary" type="button" hidden>
+          Continue
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section id="mode" class="screen" aria-labelledby="mode-title">
+      <h1 id="mode-title">Choose an interview mode</h1>
+      <div class="mode-grid">
+        <article class="card mode-card">
+          <div class="mode-icon">
+            <svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/><path d="M8 9h8M8 13h5"/></svg>
+          </div>
+          <h2>Text interview</h2>
+          <p>Read questions and type each answer. This is the reliable baseline mode.</p>
+          <button class="primary" type="button" data-mode="text">Use text mode</button>
+        </article>
+        <article class="card mode-card">
+          <div class="mode-icon video">
+            <svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-2v8l-4-2"/></svg>
+          </div>
+          <h2>Video interview</h2>
+          <p>Use a supported avatar and microphone. Camera and microphone permission may be requested.</p>
+          <button class="secondary" type="button" data-mode="video">Use video mode</button>
+        </article>
+      </div>
+      <p id="mode-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="interview" class="screen" aria-labelledby="interview-title">
+      <div class="interview-layout">
+        <section id="avatar-panel" class="card video-card" hidden>
+          <div class="video-card-heading">
+            <div class="mode-icon video">
+              <svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-2v8l-4-2"/></svg>
+            </div>
+            <div><h2>Video interview</h2><p>Live avatar session</p></div>
+          </div>
+          <div id="avatar-area" class="avatar-area">Avatar unavailable. Text mode is ready.</div>
+          <p id="permission-note">When prompted, allow camera and microphone access to start the live avatar.</p>
+          <button id="speech-button" class="secondary" type="button">
+            <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
+            Use microphone
+          </button>
+          <button id="video-fallback" class="link-button" type="button">Switch to text mode</button>
+        </section>
+        <div class="card chat-card">
+          <div class="chat-header">
+            <div class="interviewer-profile">
+              <div class="priya-avatar-wrap">
+                <img class="priya-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=85" alt="Priya, your AI interviewer" referrerpolicy="no-referrer">
+                <span class="online-dot" aria-hidden="true"></span>
+              </div>
+              <div>
+                <h1 id="interview-title">Priya</h1>
+                <p>AI Interviewer · Online</p>
+              </div>
+            </div>
+            <span id="question-progress" class="question-progress">Question 1</span>
+          </div>
+          <div id="conversation" class="conversation" aria-live="polite"></div>
+          <form id="answer-form">
+            <label for="answer-input">Your answer</label>
+            <textarea id="answer-input" rows="5" required></textarea>
+            <div class="actions">
+              <button id="submit-answer" class="primary" type="submit">
+                <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                Submit answer
+              </button>
+              <button id="end-interview" class="secondary" type="button">
+                <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9h6v6H9z"/></svg>
+                End interview
+              </button>
+            </div>
+          </form>
+          <p id="interview-error" class="error" role="alert"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="screen" aria-labelledby="results-title">
+      <h1 id="results-title">Your practice report</h1>
+      <div id="report" class="report"></div>
+      <button id="restart" class="primary" type="button">Practice another interview</button>
+    </section>
+  </main>
+  <script src="/app.js?v=dashboard-20261222"></script>
+</body>
+</html>

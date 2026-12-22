@@ -1,0 +1,81 @@
+const $ = (id) => document.getElementById(id);
+
+document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const input = $(button.dataset.passwordToggle);
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    button.textContent = show ? "Hide" : "Show";
+    button.setAttribute("aria-label", show ? "Hide password" : "Show password");
+  });
+});
+
+async function submitAuth(form, endpoint, errorElement, submitButton) {
+  errorElement.textContent = "";
+  const values = Object.fromEntries(new FormData(form).entries());
+  if (values.name !== undefined && values.name.trim().length < 2) {
+    errorElement.textContent = "Enter your full name.";
+    return;
+  }
+  if (!values.email || !values.email.includes("@")) {
+    errorElement.textContent = "Enter a valid email address.";
+    return;
+  }
+  if (values.password.length < 8) {
+    errorElement.textContent = "Password must be at least 8 characters.";
+    return;
+  }
+  if (values.confirm_password !== undefined && values.password !== values.confirm_password) {
+    errorElement.textContent = "Passwords do not match.";
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Please wait...";
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(values),
+    });
+    let data = {};
+    try {
+      data = await response.json();
+    } catch (_) {}
+    if (!response.ok) {
+      throw new Error(data.detail || "Authentication failed.");
+    }
+    window.location.assign("/");
+  } catch (error) {
+    errorElement.textContent = error.message;
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = endpoint.includes("signup") ? "Create account" : "Log in";
+  }
+}
+
+const loginForm = $("login-form");
+if (loginForm) {
+  loginForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    submitAuth(
+      loginForm,
+      "/api/auth/login",
+      $("login-error"),
+      $("login-submit"),
+    );
+  });
+}
+
+const signupForm = $("signup-form");
+if (signupForm) {
+  signupForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    submitAuth(
+      signupForm,
+      "/api/auth/signup",
+      $("signup-error"),
+      $("signup-submit"),
+    );
+  });
+}

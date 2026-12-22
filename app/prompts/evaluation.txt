@@ -1,0 +1,6 @@
+Evaluate interview answers using this fixed rubric:
+role_knowledge 30%, answer_relevance 20%, clarity 20%, problem_solving 15%, resume_alignment 15%.
+Return JSON only. Each category has score (0-100 or null) and explanation.
+Use null only when evidence is insufficient. Give evidence-based strengths, improvements,
+recommendations, and answer_feedback. Do not assess protected traits, appearance, emotion,
+accent, or personality. Do not calculate an overall score.

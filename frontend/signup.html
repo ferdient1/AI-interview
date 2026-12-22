@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create an AI Interview Practice account.">
+  <title>Create account | AI Interview</title>
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-brand-panel" aria-label="AI Interview introduction">
+      <a class="brand" href="/landing">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>AI Interview</span>
+      </a>
+      <div class="brand-copy">
+        <p class="eyebrow">Start your preparation</p>
+        <h1>Create your free account.</h1>
+        <p>Keep your practice journey in one place and begin a personalized interview in minutes.</p>
+      </div>
+      <div class="feature-pills">
+        <span>No account required for demo</span>
+        <span>Private password storage</span>
+        <span>Practice feedback only</span>
+      </div>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <div class="mobile-brand">
+          <a class="brand" href="/landing"><span class="brand-mark" aria-hidden="true">AI</span><span>AI Interview</span></a>
+        </div>
+        <p class="eyebrow">Create account</p>
+        <h2>Start practising today</h2>
+        <p class="auth-intro">Use an email address and a password with at least 8 characters.</p>
+
+        <form id="signup-form" novalidate>
+          <label for="signup-name">Full name</label>
+          <input id="signup-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
+
+          <label for="signup-email">Email address</label>
+          <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+          <label for="signup-password">Password</label>
+          <div class="password-wrap">
+            <input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+            <button class="password-toggle" type="button" data-password-toggle="signup-password" aria-label="Show password">Show</button>
+          </div>
+
+          <label for="signup-confirm">Confirm password</label>
+          <div class="password-wrap">
+            <input id="signup-confirm" name="confirm_password" type="password" autocomplete="new-password" placeholder="Repeat your password" minlength="8" required>
+            <button class="password-toggle" type="button" data-password-toggle="signup-confirm" aria-label="Show password">Show</button>
+          </div>
+
+          <p id="signup-error" class="form-error" role="alert"></p>
+          <button id="signup-submit" class="primary-button" type="submit">Create account</button>
+        </form>
+
+        <div class="divider"><span>or</span></div>
+        <a class="demo-button" href="/demo">Try Demo — no account needed</a>
+
+        <p class="auth-switch">Already have an account? <a href="/login">Log in</a></p>
+        <a class="back-link" href="/landing">← Back to the landing page</a>
+      </div>
+    </section>
+  </main>
+  <script src="/auth.js"></script>
+</body>
+</html>
