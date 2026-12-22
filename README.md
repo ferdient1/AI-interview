@@ -53,6 +53,38 @@ interview application only to authenticated or demo users.
 pytest
 ```
 
+## Deploy
+
+GitHub Pages only hosts static files and cannot run this FastAPI + SQLite backend. Use a Python hosting provider such as Vercel, Render, Railway, or any Docker host:
+
+### Vercel
+
+1. Import this GitHub repository in Vercel (Vercel auto-detects FastAPI via `app/main.py`).
+2. Add environment variables in **Project Settings → Environment Variables**:
+   - `GROQ_API_KEY` (required)
+   - `AUTH_SECRET_KEY` (a long random string)
+   - `BEYOND_PRESENCE_API_KEY` (optional)
+   - `DATABASE_URL` (optional; without it, Vercel uses `/tmp/interview_app.db`, which resets on cold starts)
+3. Deploy and open `/landing` on your `.vercel.app` URL.
+
+### Render (Blueprint)
+
+1. Connect this GitHub repository in Render using **New → Blueprint** (`render.yaml` is included).
+2. Set `GROQ_API_KEY` (and optionally `BEYOND_PRESENCE_API_KEY`) when prompted. `AUTH_SECRET_KEY` and `AUTH_COOKIE_SECURE=true` are configured automatically.
+3. Open `/landing` on your `.onrender.com` URL.
+
+### Railway / Procfile hosts
+
+1. Connect this GitHub repository in Railway (`Procfile` starts `uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}`).
+2. Add environment variables: `GROQ_API_KEY`, a long random `AUTH_SECRET_KEY`, and `AUTH_COOKIE_SECURE=true`.
+
+### Docker
+
+```bash
+docker build -t ai-interview .
+docker run -p 8000:8000 --env-file .env ai-interview
+```
+
 ## Privacy and limitations
 
 Resume text and answers are sent to Groq when the API key is configured. The app stores session data in SQLite and does not publish uploaded files. Use synthetic resumes for demonstrations. Results are AI-generated practice feedback, not a hiring decision.
