@@ -1,5 +1,17 @@
 const $ = (id) => document.getElementById(id);
 
+const googleButton = $("google-auth-btn");
+if (googleButton) {
+  fetch("/api/auth/providers")
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (data && data.google) {
+        googleButton.hidden = false;
+      }
+    })
+    .catch(() => {});
+}
+
 const authErrorParam = new URLSearchParams(window.location.search).get("error");
 if (authErrorParam) {
   const targetError = $("login-error") || $("signup-error");
@@ -55,7 +67,16 @@ async function submitAuth(form, endpoint, errorElement, submitButton) {
       data = await response.json();
     } catch (_) {}
     if (!response.ok) {
-      throw new Error(data.detail || "Authentication failed.");
+      let message = "Authentication failed.";
+      if (typeof data.detail === "string") {
+        message = data.detail;
+      } else if (Array.isArray(data.detail) && data.detail.length > 0) {
+        message = data.detail
+          .map((item) => (item.msg || "").replace(/^Value error,\s*/i, ""))
+          .filter(Boolean)
+          .join(" ") || message;
+      }
+      throw new Error(message);
     }
     window.location.assign("/app");
   } catch (error) {

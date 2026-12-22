@@ -138,6 +138,14 @@ def _google_redirect_uri(request: Request) -> str:
     return url
 
 
+@router.get("/api/auth/providers")
+def auth_providers():
+    return {
+        "email": True,
+        "google": bool(settings.google_client_id and settings.google_client_secret),
+    }
+
+
 @router.get("/api/auth/google/login")
 def google_login(request: Request):
     if not settings.google_client_id or not settings.google_client_secret:
