@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: ai-interview-platform
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: allam-2-7b
+      - key: AUTH_SECRET_KEY
+        generateValue: true
+      - key: AUTH_COOKIE_SECURE
+        value: "true"
+      - key: DATABASE_URL
+        value: sqlite:///./interview_app.db
+      - key: BEYOND_PRESENCE_API_KEY
+        sync: false
+      - key: BEYOND_PRESENCE_API_URL
+        value: https://api.bey.dev
+      - key: BEYOND_PRESENCE_AVATAR_ID
+        value: a419145d-4042-42d0-8f24-e77b74dbe162
