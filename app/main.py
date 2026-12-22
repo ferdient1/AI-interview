@@ -5,16 +5,16 @@ from fastapi.staticfiles import StaticFiles
 from app.config import FRONTEND_DIR
 from app.database import get_db, init_db
 from app.models import InterviewSession, InterviewQuestion, InterviewAnswer, InterviewReport, User
-from app.routers.auth import request_has_access, router as auth_router
+from app.routers.auth import request_has_access, require_access, router as auth_router
 from app.routers.interviews import router as interviews_router
 from app.routers.resume import router as resume_router
 from app.routers.reports import router as reports_router
 from sqlalchemy.orm import Session
 
 app = FastAPI(title="AI Interview Practice Platform", version="1.0")
-app.include_router(interviews_router)
-app.include_router(resume_router)
-app.include_router(reports_router)
+app.include_router(interviews_router, dependencies=[Depends(require_access)])
+app.include_router(resume_router, dependencies=[Depends(require_access)])
+app.include_router(reports_router, dependencies=[Depends(require_access)])
 app.include_router(auth_router)
 
 
@@ -28,12 +28,22 @@ def health():
     return {"status": "ok", "service": "AI Interview Practice Platform"}
 
 
-@app.get("/landing")
+@app.get("/")
 def landing():
     return FileResponse(FRONTEND_DIR / "landing.html")
 
 
-@app.get("/")
+@app.get("/landing")
+def landing_redirect():
+    return RedirectResponse("/", status_code=303)
+
+
+@app.get("/index.html")
+def index_redirect():
+    return RedirectResponse("/app", status_code=303)
+
+
+@app.get("/app")
 def interview_app(request: Request, db: Session = Depends(get_db)):
     if not request_has_access(request, db):
         return RedirectResponse("/login", status_code=303)

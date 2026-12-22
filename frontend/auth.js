@@ -45,7 +45,7 @@ async function submitAuth(form, endpoint, errorElement, submitButton) {
     if (!response.ok) {
       throw new Error(data.detail || "Authentication failed.");
     }
-    window.location.assign("/");
+    window.location.assign("/app");
   } catch (error) {
     errorElement.textContent = error.message;
   } finally {

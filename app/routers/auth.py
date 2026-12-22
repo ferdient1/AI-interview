@@ -28,6 +28,11 @@ def request_has_access(request: Request, db: Session) -> bool:
     return read_demo_token(request.cookies.get(DEMO_COOKIE_NAME))
 
 
+def require_access(request: Request, db: Session = Depends(get_db)) -> None:
+    if not request_has_access(request, db):
+        raise HTTPException(status_code=401, detail="Authentication required.")
+
+
 def set_auth_cookie(response: JSONResponse, token: str) -> None:
     response.set_cookie(
         AUTH_COOKIE_NAME,
@@ -43,20 +48,20 @@ def set_auth_cookie(response: JSONResponse, token: str) -> None:
 @router.get("/login")
 def login_page(request: Request, db: Session = Depends(get_db)):
     if request_has_access(request, db):
-        return RedirectResponse("/", status_code=303)
+        return RedirectResponse("/app", status_code=303)
     return FileResponse(FRONTEND_DIR / "login.html")
 
 
 @router.get("/signup")
 def signup_page(request: Request, db: Session = Depends(get_db)):
     if request_has_access(request, db):
-        return RedirectResponse("/", status_code=303)
+        return RedirectResponse("/app", status_code=303)
     return FileResponse(FRONTEND_DIR / "signup.html")
 
 
 @router.get("/demo")
 def demo(request: Request):
-    response = RedirectResponse("/", status_code=303)
+    response = RedirectResponse("/app", status_code=303)
     response.set_cookie(
         DEMO_COOKIE_NAME,
         create_demo_token(),
