@@ -28,7 +28,7 @@ def _default_cookie_secure() -> bool:
 @dataclass(frozen=True)
 class Settings:
     groq_api_key: str = os.getenv("GROQ_API_KEY", "")
-    groq_model: str = os.getenv("GROQ_MODEL", "allam-2-7b")
+    groq_model: str = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
     database_url: str = _default_database_url()
     max_resume_size_mb: int = int(os.getenv("MAX_RESUME_SIZE_MB", "5"))
     interview_question_count: int = int(os.getenv("INTERVIEW_QUESTION_COUNT", "8"))

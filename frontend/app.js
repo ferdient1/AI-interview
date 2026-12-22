@@ -100,6 +100,8 @@ document.querySelectorAll("[data-mode]").forEach((button) => {
   button.addEventListener("click", () => startInterview(button.dataset.mode));
 });
 
+const modeButtons = document.querySelectorAll("[data-mode]");
+const textModeButton = document.querySelector('[data-mode="text"]');
 const videoModeButton = document.querySelector('[data-mode="video"]');
 const chatCard = document.querySelector(".chat-card");
 const interviewLayout = document.querySelector(".interview-layout");
@@ -112,11 +114,17 @@ function setVideoLayout(isVideo) {
 async function startInterview(mode) {
   $("mode-error").textContent = "";
   const isVideo = mode === "video";
+  modeButtons.forEach((btn) => {
+    btn.disabled = true;
+  });
   if (isVideo) {
-    videoModeButton.disabled = true;
     videoModeButton.textContent = "Starting video...";
     videoModeButton.setAttribute("aria-busy", "true");
     $("mode-error").textContent = "Starting video interview...";
+  } else if (textModeButton) {
+    textModeButton.textContent = "Starting text...";
+    textModeButton.setAttribute("aria-busy", "true");
+    $("mode-error").textContent = "Starting text interview...";
   }
   state.mode = mode;
   try {
@@ -138,10 +146,15 @@ async function startInterview(mode) {
   } catch (error) {
     $("mode-error").textContent = error.message;
   } finally {
+    modeButtons.forEach((btn) => {
+      btn.disabled = false;
+    });
     if (isVideo) {
-      videoModeButton.disabled = false;
       videoModeButton.textContent = "Use video mode";
       videoModeButton.removeAttribute("aria-busy");
+    } else if (textModeButton) {
+      textModeButton.textContent = "Use text mode";
+      textModeButton.removeAttribute("aria-busy");
     }
   }
 }
