@@ -59,7 +59,7 @@ GitHub Pages only hosts static files and cannot run this FastAPI + SQLite backen
 
 ### Vercel
 
-1. Import this GitHub repository in Vercel (`vercel.json` and `api/index.py` are included).
+1. Import this GitHub repository in Vercel (Vercel auto-detects FastAPI via `app/main.py`).
 2. Add environment variables in **Project Settings → Environment Variables**:
    - `GROQ_API_KEY` (required)
    - `AUTH_SECRET_KEY` (a long random string)
